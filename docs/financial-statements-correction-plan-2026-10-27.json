@@ -1,0 +1,227 @@
+{
+  "business_id": 64,
+  "items": [
+    {
+      "source_id": 22,
+      "journal": "JE-0004",
+      "key": "payables:purchase:838",
+      "branch_id": 76,
+      "date": "2026-10-27",
+      "period_open": true,
+      "current": {
+        "16": -3500000,
+        "45": 3500000
+      },
+      "target": {
+        "9": 3500000,
+        "16": -3500000,
+        "45": 0
+      },
+      "changes": [
+        {
+          "account_id": 9,
+          "code": "1150",
+          "debit": 35000,
+          "credit": 0
+        },
+        {
+          "account_id": 45,
+          "code": "5115",
+          "debit": 0,
+          "credit": 35000
+        }
+      ]
+    },
+    {
+      "source_id": 24,
+      "journal": "JE-0007",
+      "key": "payables:purchase:839",
+      "branch_id": 76,
+      "date": "2026-10-27",
+      "period_open": true,
+      "current": {
+        "16": -800000,
+        "45": 800000
+      },
+      "target": {
+        "9": 800000,
+        "16": -800000,
+        "45": 0
+      },
+      "changes": [
+        {
+          "account_id": 9,
+          "code": "1150",
+          "debit": 8000,
+          "credit": 0
+        },
+        {
+          "account_id": 45,
+          "code": "5115",
+          "debit": 0,
+          "credit": 8000
+        }
+      ]
+    },
+    {
+      "source_id": 26,
+      "journal": "JE-0009",
+      "key": "payables:purchase:840",
+      "branch_id": 76,
+      "date": "2026-10-27",
+      "period_open": true,
+      "current": {
+        "16": -10700000,
+        "45": 10700000
+      },
+      "target": {
+        "9": 10700000,
+        "16": -10700000,
+        "45": 0
+      },
+      "changes": [
+        {
+          "account_id": 9,
+          "code": "1150",
+          "debit": 107000,
+          "credit": 0
+        },
+        {
+          "account_id": 45,
+          "code": "5115",
+          "debit": 0,
+          "credit": 107000
+        }
+      ]
+    },
+    {
+      "source_id": 28,
+      "journal": "JE-0011",
+      "key": "payables:purchase:841",
+      "branch_id": 76,
+      "date": "2026-10-27",
+      "period_open": true,
+      "current": {
+        "16": -800000,
+        "45": 800000
+      },
+      "target": {
+        "9": 800000,
+        "16": -800000,
+        "45": 0
+      },
+      "changes": [
+        {
+          "account_id": 9,
+          "code": "1150",
+          "debit": 8000,
+          "credit": 0
+        },
+        {
+          "account_id": 45,
+          "code": "5115",
+          "debit": 0,
+          "credit": 8000
+        }
+      ]
+    },
+    {
+      "source_id": 33,
+      "journal": "JE-0015",
+      "key": "payables:purchase:842",
+      "branch_id": 76,
+      "date": "2026-10-27",
+      "period_open": true,
+      "current": {
+        "16": -24200000,
+        "45": 24200000
+      },
+      "target": {
+        "9": 24200000,
+        "16": -24200000,
+        "45": 0
+      },
+      "changes": [
+        {
+          "account_id": 9,
+          "code": "1150",
+          "debit": 242000,
+          "credit": 0
+        },
+        {
+          "account_id": 45,
+          "code": "5115",
+          "debit": 0,
+          "credit": 242000
+        }
+      ]
+    },
+    {
+      "source_id": 36,
+      "journal": "JE-0017",
+      "key": "payables:purchase:843",
+      "branch_id": 76,
+      "date": "2026-10-27",
+      "period_open": true,
+      "current": {
+        "16": -800000,
+        "45": 800000
+      },
+      "target": {
+        "9": 800000,
+        "16": -800000,
+        "45": 0
+      },
+      "changes": [
+        {
+          "account_id": 9,
+          "code": "1150",
+          "debit": 8000,
+          "credit": 0
+        },
+        {
+          "account_id": 45,
+          "code": "5115",
+          "debit": 0,
+          "credit": 8000
+        }
+      ]
+    },
+    {
+      "source_id": 37,
+      "journal": "JE-0013",
+      "key": "sync:sales:period:10:branch:76",
+      "branch_id": 76,
+      "date": "2026-10-27",
+      "period_open": true,
+      "current": {
+        "3": 116400000,
+        "9": -30000000,
+        "28": -116400000,
+        "34": 30000000
+      },
+      "target": {
+        "3": 116400000,
+        "9": -70800000,
+        "28": -116400000,
+        "34": 70800000
+      },
+      "changes": [
+        {
+          "account_id": 9,
+          "code": "1150",
+          "debit": 0,
+          "credit": 408000
+        },
+        {
+          "account_id": 34,
+          "code": "5110",
+          "debit": 408000,
+          "credit": 0
+        }
+      ]
+    }
+  ],
+  "hash": "ce5fb74f0aacbb92c5092ead1203a3afe64adfb335d0dd49f1c6b72d705e70a1",
+  "opening_balances_changed": false
+}

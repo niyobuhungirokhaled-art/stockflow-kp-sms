@@ -1,0 +1,23 @@
+[Unit]
+Description=StockFlowKP AI Background Remover queue worker
+After=network.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=@APP_DIR@
+Environment="U2NET_HOME=@APP_DIR@/storage/app/models/.u2net"
+ExecStart=/usr/bin/php -d memory_limit=512M @APP_DIR@/artisan queue:work bg-remover --queue=bg-remover --sleep=2 --timeout=150 --tries=2 --memory=512 --max-time=3600
+Restart=always
+RestartSec=5
+KillSignal=SIGTERM
+TimeoutStopSec=180
+UMask=0007
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
+

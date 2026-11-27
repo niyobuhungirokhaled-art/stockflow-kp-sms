@@ -1,0 +1,47 @@
+--- a/webapplication_laravel/routes/web.php
++++ b/webapplication_laravel/routes/web.php
+@@ -684,6 +684,7 @@
+         Route::put('/businesses/{id}', [App\Http\Controllers\SuperAdmin\SuperAdminController::class, 'updateBusiness'])->name('businesses.update');
+         Route::delete('/businesses/bulk-delete', [App\Http\Controllers\SuperAdmin\SuperAdminController::class, 'bulkDeleteBusiness'])->name('businesses.bulk-delete');
+         Route::delete('/businesses/{id}', [App\Http\Controllers\SuperAdmin\SuperAdminController::class, 'deleteBusiness'])->name('businesses.delete');
++        Route::post('/businesses/{id}/testing-account', [App\Http\Controllers\SuperAdmin\SuperAdminController::class, 'updateTestingAccount'])->name('businesses.testing-account');
+         Route::post('/businesses/{id}/toggle-status', [App\Http\Controllers\SuperAdmin\SuperAdminController::class, 'toggleBusinessStatus'])->name('businesses.toggle-status');
+         Route::get('/businesses/{id}/payments', [App\Http\Controllers\SuperAdmin\SuperAdminController::class, 'businessPayments'])->name('businesses.payments');
+         Route::get('/businesses/{id}/branches', [App\Http\Controllers\SuperAdmin\SuperAdminController::class, 'businessBranches'])->name('businesses.branches');
+--- a/webapplication_laravel/app/Http/Controllers/SuperAdmin/SuperAdminController.php
++++ b/webapplication_laravel/app/Http/Controllers/SuperAdmin/SuperAdminController.php
+@@ -383,6 +383,18 @@
+         return redirect()->route('superadmin.businesses')->with('success', 'Business updated successfully');
+     }
+ 
++    public function updateTestingAccount(Request $request, $id)
++    {
++        abort_unless($request->user()?->isSuperAdmin(), 403);
++        $data = $request->validate(['is_testing_account' => ['required', 'boolean']]);
++        $business = Business::findOrFail($id);
++        $business->update(['is_testing_account' => (bool) $data['is_testing_account']]);
++
++        return back()->with('success', $business->is_testing_account
++            ? $business->name.' marked as a testing account.'
++            : $business->name.' returned to regular subscription groups.');
++    }
++
+     public function toggleBusinessStatus($id)
+     {
+         $business = $this->businessService->getById($id);
+--- a/webapplication_laravel/resources/views/superadmin/businesses/index.blade.php
++++ b/webapplication_laravel/resources/views/superadmin/businesses/index.blade.php
+@@ -229,6 +229,13 @@
+             </td>
+             <td class="text-center ps-3">
+                 <div class="d-flex gap-1 justify-content-center flex-wrap">
++                    <form method="POST" action="{{ route('superadmin.businesses.testing-account', $business->id) }}">
++                        @csrf
++                        <input type="hidden" name="is_testing_account" value="{{ $business->is_testing_account ? '0' : '1' }}">
++                        <button type="submit" class="btn btn-sm {{ $business->is_testing_account ? 'btn-outline-secondary' : 'btn-outline-warning' }}">
++                            <i class="fas fa-flask me-1" aria-hidden="true"></i>{{ $business->is_testing_account ? 'Remove from testing' : 'Mark as testing' }}
++                        </button>
++                    </form>
+                     <a href="{{ route('superadmin.sms.index', array_filter(['business_id' => $business->id, 'user_id' => $business->owner?->id])) }}" class="btn btn-sm btn-outline-primary" title="Send SMS to a specific user in this business">
+                         <i class="fas fa-comment-sms me-1" aria-hidden="true"></i> SMS
+                     </a>

@@ -1,0 +1,25 @@
+<?php
+
+return [
+    'login_title' => 'Bem-vindo de volta',
+    'login_subtitle' => 'Insira suas credenciais para acessar sua loja.',
+    'email_label' => 'Endereço de E-mail',
+    'password_label' => 'Senha',
+    'remember_me' => 'Manter-me conectado',
+    'forgot_password' => 'Esqueceu a senha?',
+    'login_button' => 'Entrar no Painel',
+    'no_account' => 'Novo no StockFlow?',
+    'register_link' => 'Comece gratuitamente',
+    'social_login_prefix' => 'Ou continue com',
+    'google_login' => 'Google',
+    'apple_login' => 'Apple',
+    'register_title' => 'Crie sua conta',
+    'register_subtitle' => 'Comece o seu teste gratuito de 7 dias hoje.',
+    'business_name_label' => 'Nome da Empresa',
+    'admin_name_label' => 'Seu Nome Completo',
+    'password_confirmation_label' => 'Confirmar Senha',
+    'plan_label' => 'Selecione seu Plano',
+    'register_button' => 'Iniciar meu Teste Gratuito',
+    'has_account' => 'Já tem uma conta?',
+    'login_link' => 'Entrar',
+];

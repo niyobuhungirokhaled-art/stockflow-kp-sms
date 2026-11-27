@@ -1,0 +1,76 @@
+{
+    "before": {
+        "business_id": 65,
+        "branch_id": 77,
+        "purchase_id": 844,
+        "product_id": 3776,
+        "source_reference": "OPEN-65-3776-9531d59b-882b-4fef-9889-01b07615fb1e",
+        "entry_date": "2026-10-28",
+        "inventory_account": "1150",
+        "capital_account": "3100",
+        "amount": 15000,
+        "inventory_before": -2000,
+        "physical_stock_value": 13000,
+        "inventory_expected_after": 13000,
+        "already_posted": false,
+        "source_batch": [
+            {
+                "product_id": 3776,
+                "quantity": "30.000",
+                "remaining_qty": "26.000",
+                "buy_price": "500.000000"
+            }
+        ],
+        "stock_before": [
+            {
+                "product_id": 3776,
+                "quantity": "26.000",
+                "average_cost": "500.000000"
+            }
+        ],
+        "inventory_lines_before": [
+            {
+                "id": 49,
+                "entry_number": "JE-0002",
+                "branch_id": 77,
+                "entry_date": "2026-10-28",
+                "debit": "0.00",
+                "credit": "500.00"
+            },
+            {
+                "id": 50,
+                "entry_number": "JE-0003",
+                "branch_id": 77,
+                "entry_date": "2026-10-28",
+                "debit": "0.00",
+                "credit": "500.00"
+            },
+            {
+                "id": 52,
+                "entry_number": "JE-0005",
+                "branch_id": 77,
+                "entry_date": "2026-10-28",
+                "debit": "0.00",
+                "credit": "500.00"
+            },
+            {
+                "id": 54,
+                "entry_number": "JE-0007",
+                "branch_id": 77,
+                "entry_date": "2026-10-28",
+                "debit": "0.00",
+                "credit": "500.00"
+            }
+        ]
+    },
+    "result": {
+        "mode": "applied",
+        "journal_id": 56,
+        "journal_number": "JE-0009",
+        "inventory_before": -2000,
+        "inventory_after": 13000,
+        "stock_value": 13000,
+        "stock_unchanged": true,
+        "audit_path": "/home/petson/Documents/GitHub/stockflow_kp/docs/opening-stock-correction-2026-10-28.json"
+    }
+}

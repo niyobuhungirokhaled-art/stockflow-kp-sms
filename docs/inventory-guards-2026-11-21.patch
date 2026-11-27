@@ -1,0 +1,122 @@
+--- a/webapplication_laravel/app/Models/Product.php
++++ b/webapplication_laravel/app/Models/Product.php
+@@ -137,7 +137,13 @@
+ 
+     protected static function booted(): void
+     {
++        static::deleting(fn (Product $product) => $product->ensureNoRemainingInventory());
++
+         static::saving(function (Product $product) {
++            if ($product->exists && $product->isDirty('status') && $product->status === 'inactive') {
++                $product->ensureNoRemainingInventory();
++            }
++
+             if ($product->track_serials) {
+                 if ($product->is_service || $product->track_inventory === false) {
+                     throw \Illuminate\Validation\ValidationException::withMessages(['track_serials' => __('serial_tracking.physical_only')]);
+@@ -147,6 +153,17 @@
+         });
+     }
+ 
++    /** Deactivation must follow an explicit sale, write-off or stock correction. */
++    public function ensureNoRemainingInventory(): void
++    {
++        if ($this->stocks()->where('business_id', $this->business_id)->where('quantity', '!=', 0)->exists()
++            || $this->purchaseItems()->where('business_id', $this->business_id)->where('remaining_qty', '>', 0)->exists()) {
++            throw \Illuminate\Validation\ValidationException::withMessages([
++                'status' => __('inventory_reconciliation.stock_before_deactivation'),
++            ]);
++        }
++    }
++
+     public function serials(): HasMany
+     {
+         return $this->hasMany(ProductSerial::class);
+--- a/webapplication_laravel/app/Http/Controllers/Tenant/InventoryController.php
++++ b/webapplication_laravel/app/Http/Controllers/Tenant/InventoryController.php
+@@ -779,6 +779,8 @@
+      */
+     public static function deleteProductSafely(Product $product): bool
+     {
++        $product->ensureNoRemainingInventory();
++
+         // 1. Check if product has sales or purchases history
+         $hasSales = DB::table('sale_items')->where('product_id', $product->id)->exists();
+         $hasPurchases = DB::table('purchase_items')->where('product_id', $product->id)->exists();
+--- a/webapplication_laravel/app/Http/Controllers/Api/ProductController.php
++++ b/webapplication_laravel/app/Http/Controllers/Api/ProductController.php
+@@ -716,6 +716,8 @@
+             return response()->json([
+                 'message' => 'Product deleted successfully',
+             ], 200);
++        } catch (\Illuminate\Validation\ValidationException $e) {
++            throw $e;
+         } catch (\Exception $e) {
+             Log::error('❌ PRODUCT: Error deleting product', [
+                 'product_id' => $id,
+--- a/webapplication_laravel/app/Http/Controllers/Tenant/ServiceRequestController.php
++++ b/webapplication_laravel/app/Http/Controllers/Tenant/ServiceRequestController.php
+@@ -1000,14 +1000,16 @@
+             $productId = $selectedProductId ?? request('product_id');
+             $productsToDeduct = collect();
+ 
+-            if ($productId) {
+-                $prod = \App\Models\Product::find($productId);
++            // Invoice creation updates material pivots after products may have been loaded.
++            $serviceRequest->load('products');
++
++            if ($productId && !$serviceRequest->products->contains('id', (int) $productId)) {
++                $prod = \App\Models\Product::where('business_id', $businessId)->find($productId);
+                 if ($prod) {
+                     $productsToDeduct->push(['product' => $prod, 'quantity' => 1, 'pivot_id' => null]);
+                 }
+             }
+ 
+-            $serviceRequest->loadMissing('products');
+             if ($serviceRequest->products->isNotEmpty()) {
+                 foreach ($serviceRequest->products as $p) {
+                     if (!($p->pivot->stock_deducted ?? false)) {
+@@ -1020,7 +1022,7 @@
+                 }
+             }
+ 
+-            if ($productsToDeduct->isEmpty() && !empty($serviceRequest->problem)) {
++            if ($productsToDeduct->isEmpty() && $serviceRequest->products->isEmpty() && !empty($serviceRequest->problem)) {
+                 if (preg_match('/Food\/Item:\s*([^\-]+)/i', $serviceRequest->problem, $matches)) {
+                     $pName = trim($matches[1]);
+                     $prod = \App\Models\Product::where('business_id', $businessId)
+@@ -1039,6 +1041,14 @@
+                 $product = $item['product'];
+                 $qty = (float) $item['quantity'];
+                 $pivotId = $item['pivot_id'] ?? null;
++
++                // Legacy food selections have no pivot flag; use their persisted movement.
++                if (!$pivotId && \App\Models\StockMovement::where('business_id', $businessId)
++                    ->where('branch_id', $branchId)->where('product_id', $product->id)
++                    ->where('reference_type', get_class($serviceRequest))
++                    ->where('reference_id', $serviceRequest->id)->where('type', 'sale')->exists()) {
++                    continue;
++                }
+ 
+                 if (!$product->track_inventory) {
+                     $product->update(['track_inventory' => true]);
+--- a/webapplication_laravel/lang/en/inventory_reconciliation.php
++++ b/webapplication_laravel/lang/en/inventory_reconciliation.php
+@@ -1,6 +1,7 @@
+ <?php
+ 
+ return [
++    'stock_before_deactivation' => 'Record a sale, write-off or stock correction before deactivating this product. Stock quantities and remaining batches must be zero in every branch.',
+     'statement_note' => 'Total assets include an inventory reconciliation adjustment of :amount, presented in this note rather than as a separate account row. Its journal details remain available in the General Ledger.',
+     'title' => 'Reconcile Inventory',
+     'intro' => 'Compare current stock value with the inventory ledger and post the difference for the selected branch.',
+--- a/webapplication_laravel/lang/sw/inventory_reconciliation.php
++++ b/webapplication_laravel/lang/sw/inventory_reconciliation.php
+@@ -1,6 +1,7 @@
+ <?php
+ 
+ return [
++    'stock_before_deactivation' => 'Rekodi mauzo, uharibifu au marekebisho ya stock kabla ya kuzima bidhaa hii. Stock na batch zilizobaki lazima ziwe sifuri kwenye matawi yote.',
+     'statement_note' => 'Jumla ya assets inajumuisha marekebisho ya inventory ya :amount, yaliyoonyeshwa kwenye maelezo haya badala ya mstari wa account. Maelezo ya journal yanapatikana kwenye General Ledger.',
+     'title' => 'Sawazisha Inventory',
+     'intro' => 'Linganisha thamani ya stock ya sasa na ledger, kisha posti tofauti kwa tawi ulilochagua.',

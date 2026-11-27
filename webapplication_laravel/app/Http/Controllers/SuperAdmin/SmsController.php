@@ -83,4 +83,10 @@ class SmsController extends Controller
             ->route('superadmin.sms.index', array_filter(['business_id' => $data['business_id'] ?? null]))
             ->with('success', 'SMS accepted for ' . implode(', ', $sentLabels) . '.');
     }
+
+
+    public function welcome()
+    {
+        
+    }
 }

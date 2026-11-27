@@ -1,0 +1,141 @@
+--- a/webapplication_laravel/app/Services/Tenant/Accounting/OpeningBalanceService.php
++++ b/webapplication_laravel/app/Services/Tenant/Accounting/OpeningBalanceService.php
+@@ -115,29 +115,8 @@
+             return 0.0;
+         }
+ 
+-        // Use the Inventory screen's FIFO scope, including correction/transfer layers without purchase headers.
+-        if ($branchId && Schema::hasTable('purchase_items') && Schema::hasTable('purchases')) {
+-            return round(InventoryValueService::total(
+-                InventoryValueService::branchProducts($businessId, $branchId),
+-                InventoryValueService::activeBatchPrice($businessId, $branchId)
+-            ), 2);
+-        }
+-
+-        // Consolidated across all active branches of the business
+-        if (! $branchId && Schema::hasTable('branches') && Schema::hasTable('purchase_items') && Schema::hasTable('purchases')) {
+-            $branchIds = DB::table('branches')
+-                ->where('business_id', $businessId)
+-                ->where('status', 'active')
+-                ->pluck('id');
+-
+-            if ($branchIds->isNotEmpty()) {
+-                $total = 0.0;
+-                foreach ($branchIds as $bId) {
+-                    $total += $this->computeFifoInventoryValue($businessId, (int) $bId);
+-                }
+-
+-                return round($total, 2);
+-            }
++        if (Schema::hasTable('branches') && Schema::hasTable('purchase_items') && Schema::hasTable('purchases')) {
++            return InventoryValueService::currentTotal($businessId, $branchId);
+         }
+ 
+         $fallback = (float) DB::table('product_stocks')
+@@ -785,13 +764,13 @@
+         ];
+     }
+ 
+-    public function saveOpeningBalances(User $actor, array $input): ?AccountingJournalEntry
++    public function saveOpeningBalances(User $actor, array $input, bool $inventoryFromPage = false): ?AccountingJournalEntry
+     {
+         abort_unless(app(AccountingAccess::class)->canManageOpeningBalances($actor), 403);
+ 
+         $businessId = (int) $actor->business_id;
+ 
+-        return DB::transaction(function () use ($actor, $businessId, $input) {
++        return DB::transaction(function () use ($actor, $businessId, $input, $inventoryFromPage) {
+             Business::whereKey($businessId)->lockForUpdate()->firstOrFail();
+ 
+             // 1. Ensure starter Chart of Accounts exists
+@@ -835,6 +814,21 @@
+                 throw ValidationException::withMessages([
+                     'balances' => __('accounting.posting_account_required'),
+                 ]);
++            }
++
++            if ($inventoryFromPage) {
++                // Live stock is displayed separately; preserve the original opening journal amount.
++                // Never post today's closing inventory again as an opening balance.
++                $effective = $existing ? $this->journals->effectiveSourceLines($existing) : [];
++                foreach ($accounts->where('code', '1150') as $inventoryAccount) {
++                    unset($data['balances'][$inventoryAccount->id]);
++                    $cents = $effective[$inventoryAccount->id] ?? 0;
++                    if ($cents > 0) {
++                        $data['balances'][$inventoryAccount->id] = $cents / 100;
++                    } elseif ($cents < 0) {
++                        throw ValidationException::withMessages(['balances' => __('inventory_reconciliation.opening_credit_review')]);
++                    }
++                }
+             }
+ 
+             $lines = [];
+--- a/webapplication_laravel/app/Http/Controllers/Tenant/AccountingOpeningBalanceController.php
++++ b/webapplication_laravel/app/Http/Controllers/Tenant/AccountingOpeningBalanceController.php
+@@ -52,7 +52,7 @@
+ 
+     public function store(Request $request, OpeningBalanceService $openingBalances)
+     {
+-        $entry = $openingBalances->saveOpeningBalances($request->user(), $request->all());
++        $entry = $openingBalances->saveOpeningBalances($request->user(), $request->all(), inventoryFromPage: true);
+ 
+         $branchId = $request->filled('branch_id') ? (int) $request->get('branch_id') : null;
+ 
+--- a/webapplication_laravel/resources/views/tenant/accounting/opening_balances/account_table.blade.php
++++ b/webapplication_laravel/resources/views/tenant/accounting/opening_balances/account_table.blade.php
+@@ -10,6 +10,7 @@
+         <tbody>
+             @forelse($tableAccounts as $account)
+                 @php
++                    $isLiveInventory = $groupType === 'asset' && $account->code === '1150';
+                     $isAutoTarget = $groupType === 'equity' && $equityBalancingAccount && $account->id === $equityBalancingAccount->id;
+                     $existingVal = old("balances.{$account->id}", $existingAmounts[$account->id]['amount'] ?? '');
+                     $suggestedVal = $suggestions['by_code'][$account->code] ?? null;
+@@ -21,14 +22,19 @@
+                         <label class="ob-account-name" for="{{ $isAutoTarget ? 'ob-capital-display' : 'ob-amount-'.$account->id }}">{{ $account->name }}</label>
+                         <div class="ob-account-meta">
+                             <span class="ob-side">{{ __('accounting.'.$side) }}</span>
++                            @if($isLiveInventory)<span class="ob-auto-badge">{{ __('inventory_reconciliation.from_inventory_page') }}</span>@endif
+                             @if($isAutoTarget)<span class="ob-auto-badge">{{ __('accounting.auto_balanced') }}</span>@endif
+                         </div>
+-                        @if($suggestedVal !== null && $suggestedVal > 0 && !$isAutoTarget)
++                        @if($suggestedVal !== null && $suggestedVal > 0 && !$isAutoTarget && !$isLiveInventory)
+                             <div class="ob-account-meta">{{ __('accounting.system_value') }}: {{ number_format($suggestedVal, 2) }} {{ $currency }}</div>
+                         @endif
+                     </td>
+                     <td>
+-                        @if($isAutoTarget)
++                        @if($isLiveInventory)
++                            <input id="ob-amount-{{ $account->id }}" type="text" class="form-control fw-bold" value="{{ number_format($suggestions['inventory_value'], 2) }}" readonly aria-describedby="ob-inventory-note">
++                            <small id="ob-inventory-note">{{ __('inventory_reconciliation.opening_live_note', ['opening' => number_format((float) ($existingAmounts[$account->id]['amount'] ?? 0), 2).' '.$currency]) }}</small>
++                            <input type="hidden" class="ob-input" name="balances[{{ $account->id }}]" value="{{ number_format((float) ($existingAmounts[$account->id]['amount'] ?? 0), 2, '.', '') }}" data-side="{{ $side }}" data-type="{{ $groupType }}" data-code="{{ $account->code }}" @disabled(!$canManage)>
++                        @elseif($isAutoTarget)
+                             <input type="text" id="ob-capital-display" class="form-control fw-bold" value="{{ number_format((float)($existingVal ?: 0), 2) }}" readonly>
+                         @else
+                             <input id="ob-amount-{{ $account->id }}" type="text" inputmode="decimal" pattern="[0-9,]+([.][0-9]{1,2})?" name="balances[{{ $account->id }}]" value="{{ $existingVal !== '' && (float)$existingVal > 0 ? number_format((float)$existingVal, 2, '.', ',') : '' }}" class="form-control ob-input" data-side="{{ $side }}" data-type="{{ $groupType }}" data-code="{{ $account->code }}" data-suggested="{{ $suggestedVal ?? '' }}" placeholder="0.00" @disabled(!$canManage)>
+--- a/webapplication_laravel/lang/en/inventory_reconciliation.php
++++ b/webapplication_laravel/lang/en/inventory_reconciliation.php
+@@ -1,6 +1,10 @@
+ <?php
+ 
+ return [
++    'from_inventory_page' => 'From Inventory page',
++    'opening_live_note' => 'Current stock value from Inventory page. Saved opening journal amount: :opening. Saving this form keeps that journal amount; current stock is not posted again.',
++    'opening_credit_review' => 'The existing inventory opening balance is a credit and requires journal review before editing opening balances.',
++
+     'current_inventory_note' => 'Inventory uses the current Inventory page value for the selected branches. Ledger: :ledger; Inventory page: :inventory; difference: :difference. No journal has been posted by this report. Historical reports retain ledger balances.',
+     'statement_note' => 'Total assets include an inventory reconciliation adjustment of :amount, presented in this note rather than as a separate account row. Its journal details remain available in the General Ledger.',
+     'title' => 'Reconcile Inventory',
+--- a/webapplication_laravel/lang/sw/inventory_reconciliation.php
++++ b/webapplication_laravel/lang/sw/inventory_reconciliation.php
+@@ -1,6 +1,10 @@
+ <?php
+ 
+ return [
++    'from_inventory_page' => 'Kutoka Inventory page',
++    'opening_live_note' => 'Thamani ya stock ya sasa kutoka Inventory page. Kiasi kwenye opening journal: :opening. Kuhifadhi fomu kunahifadhi kiasi hicho; stock ya sasa haitapostiwa tena.',
++    'opening_credit_review' => 'Opening balance ya inventory iliyopo ni credit; journal inahitaji kukaguliwa kabla ya kubadili opening balances.',
++
+     'current_inventory_note' => 'Inventory imetumia thamani ya sasa ya Inventory page kwa matawi yaliyochaguliwa. Ledger: :ledger; Inventory page: :inventory; tofauti: :difference. Ripoti hii haijaposti journal. Ripoti za tarehe zilizopita zinatumia balance za ledger.',
+     'statement_note' => 'Jumla ya assets inajumuisha marekebisho ya inventory ya :amount, yaliyoonyeshwa kwenye maelezo haya badala ya mstari wa account. Maelezo ya journal yanapatikana kwenye General Ledger.',
+     'title' => 'Sawazisha Inventory',

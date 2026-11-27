@@ -1,0 +1,25 @@
+<?php
+
+return [
+    'login_title' => 'مرحباً بعودتك',
+    'login_subtitle' => 'أدخل بيانات الاعتماد الخاصة بك للوصول إلى متجرك.',
+    'email_label' => 'البريد الإلكتروني',
+    'password_label' => 'كلمة المرور',
+    'remember_me' => 'تذكرني',
+    'forgot_password' => 'هل نسيت كلمة المرور؟',
+    'login_button' => 'تسجيل الدخول إلى لوحة التحكم',
+    'no_account' => 'جديد في StockFlow؟',
+    'register_link' => 'ابدأ مجاناً',
+    'social_login_prefix' => 'أو استمر باستخدام',
+    'google_login' => 'جوجل',
+    'apple_login' => 'أبل',
+    'register_title' => 'إنشاء حسابك',
+    'register_subtitle' => 'ابدأ تجربتك المجانية لمدة 7 أيام اليوم.',
+    'business_name_label' => 'اسم النشاط التجاري',
+    'admin_name_label' => 'اسمك الكامل',
+    'password_confirmation_label' => 'تأكيد كلمة المرور',
+    'plan_label' => 'اختر خطتك',
+    'register_button' => 'ابدأ تجربتي المجانية',
+    'has_account' => 'لديك حساب بالفعل؟',
+    'login_link' => 'تسجيل الدخول',
+];

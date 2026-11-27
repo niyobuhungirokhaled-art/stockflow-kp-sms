@@ -1,0 +1,68 @@
+name: StockFlowKP Windows Installer
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    name: Build Windows Installer
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: false
+
+      - name: Precache Windows artifacts
+        run: flutter precache --windows
+
+      - name: Install Flutter dependencies
+        run: flutter pub get
+
+      - name: Build Flutter Windows release
+        run: flutter build windows --release
+
+      - name: Read app version
+        id: app_version
+        shell: powershell
+        run: |
+          $versionLine = Select-String -Path "pubspec.yaml" -Pattern "^version:\s*(.+)$" | Select-Object -First 1
+          if (-not $versionLine) {
+            throw "Could not find version in pubspec.yaml"
+          }
+
+          $version = $versionLine.Matches[0].Groups[1].Value.Trim()
+          $buildName = $version.Split("+")[0]
+          "build_name=$buildName" >> $env:GITHUB_OUTPUT
+
+      - name: Install Inno Setup
+        shell: powershell
+        run: choco install innosetup --no-progress -y
+
+      - name: Build Windows installer
+        shell: powershell
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          & $iscc "/DMyAppVersion=${{ steps.app_version.outputs.build_name }}" "installer\stockflow.iss"
+          if ($LASTEXITCODE -ne 0) {
+            exit $LASTEXITCODE
+          }
+
+      - name: Upload Windows installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: StockFlowKP-Windows-Installer
+          path: installer/output/StockFlowKP_Setup.exe
+          if-no-files-found: error
+          retention-days: 30

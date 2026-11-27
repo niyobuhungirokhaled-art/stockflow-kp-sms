@@ -1,0 +1,5 @@
+StockFlowKP Windows Installer Placeholder
+----------------------------------------
+
+Once you have built the Windows version using 'flutter build windows --release' on a Windows machine, 
+please replace this file with the actual .exe installer located in 'build/windows/x64/release/runner/'.

@@ -1,0 +1,21 @@
+.guest-account { color: #222; padding-bottom: 40px !important; }
+.guest-account-heading { margin-bottom: 8px; }
+.guest-account-heading p { font-size: 14px; font-weight: 600; margin-bottom: 12px; }
+.guest-account-heading h1 { font-size: clamp(28px, 5vw, 34px); letter-spacing: -1px; font-weight: 700; margin-bottom: 10px; }
+.guest-account-heading > span { color: #717171; font-size: 16px; line-height: 1.5; }
+.guest-account-card { box-shadow: 0 6px 24px #00000006; }
+.guest-account-name { font-family: inherit; overflow-wrap: anywhere; }
+.guest-account-button { border: 0; border-radius: 8px; padding: 12px 20px; font: inherit; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: background .15s; }
+.guest-account-button-primary { background: #ff385c; color: #fff; }
+.guest-account-button-primary:hover { background: #e31c5f; }
+.guest-account-button-secondary { background: #fff; color: #222; border: 1px solid #222; }
+.guest-account-button-secondary:hover { background: #f7f7f7; }
+.guest-account button:focus-visible, .guest-account input:focus-visible, .guest-account select:focus-visible { outline: 2px solid #222 !important; outline-offset: 3px; }
+.guest-account-field { gap: 16px; min-height: 58px; }
+.guest-account-field > :last-child { text-align: right; }
+@media (max-width: 540px) {
+  .guest-account-card { padding: 20px 16px !important; }
+  .guest-account-field { flex-direction: column; align-items: flex-start !important; gap: 8px; }
+  .guest-account-field > :last-child { text-align: left; }
+  .guest-account-card > div:first-child { flex-wrap: wrap; gap: 16px; }
+}

@@ -1,0 +1,395 @@
+/* --- HERO SLIDER WRAPPER --- */
+.hero-slider-section {
+    width: 100%;
+    padding: 0 0 60px 0; /* Full bleed layout, no left/right margins */
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    background-color: #ffffff;
+}
+
+.hero-slider-container {
+    max-width: 100%;
+    width: 100%;
+    min-height: 440px;
+    border-radius: 0 0 40px 40px; /* Gorgeous bottom rounded corners, full-bleed sides */
+    position: relative;
+    overflow: visible; /* CRITICAL: Allows notch to hang out */
+    display: flex;
+    align-items: center;
+    transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 10px 30px rgba(11, 158, 89, 0.04);
+}
+
+/* Background Outline Vegetables Drawing Pattern */
+.bg-veg-decorations {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+    border-radius: 0 0 40px 40px;
+}
+
+.decorations-svg {
+    opacity: 0.8;
+}
+
+/* Navigation Arrow Buttons */
+.slider-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: none;
+    background-color: #ffffff;
+    color: #4b5563;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 10;
+}
+
+.slider-arrow:hover {
+    background-color: #0b9e59;
+    color: #ffffff;
+    transform: translateY(-50%) scale(1.08);
+    box-shadow: 0 6px 16px rgba(11, 158, 89, 0.25);
+}
+
+.slider-arrow:active {
+    transform: translateY(-50%) scale(0.95);
+}
+
+.arrow-left {
+    left: 25px;
+}
+
+.arrow-right {
+    right: 25px;
+}
+
+/* --- SLIDE CONTENT GRID --- */
+.slide-content-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 1320px; /* Align with Navbar layout */
+    margin: 0 auto;
+    padding: 40px 80px;
+    box-sizing: border-box;
+    z-index: 2;
+}
+
+/* Text Container */
+.slide-text-side {
+    width: 55%;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.slide-title {
+    font-size: 46px;
+    font-weight: 800;
+    color: #051c0c; /* High-contrast forest black-green */
+    line-height: 1.15;
+    margin: 0 0 25px 0;
+    letter-spacing: -0.8px;
+    font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Buttons Group */
+.slide-buttons-group {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+/* Rounded CTA Button */
+.slide-cta-btn {
+    background-color: #0b9e59;
+    color: #ffffff;
+    padding: 14px 28px;
+    font-size: 15px;
+    font-weight: 700;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 4px 15px rgba(11, 158, 89, 0.25);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+}
+
+.slide-cta-btn:hover {
+    background-color: #09834a;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(11, 158, 89, 0.35);
+}
+
+.slide-cta-btn:active {
+    transform: translateY(0);
+}
+
+.slide-cta-btn-outline {
+    background-color: transparent;
+    color: #0b9e59;
+    padding: 12px 26px; /* Slightly less padding to account for border */
+    font-size: 15px;
+    font-weight: 700;
+    border-radius: 30px;
+    border: 2px solid #0b9e59;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+}
+
+.slide-cta-btn-outline:hover {
+    background-color: #0b9e59;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(11, 158, 89, 0.25);
+}
+
+.slide-cta-btn-outline:active {
+    transform: translateY(0);
+}
+
+.cart-icon {
+    font-size: 14px;
+}
+
+/* Image Container */
+.slide-image-side {
+    width: 40%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    mix-blend-mode: multiply;
+}
+
+.image-backdrop-glow {
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    background: radial-gradient(circle, rgba(11, 158, 89, 0.12) 0%, rgba(11, 158, 89, 0) 70%);
+    z-index: 1;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.slide-main-image {
+    max-height: 320px;
+    width: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 15px 30px rgba(5, 28, 12, 0.12));
+    z-index: 2;
+    animation: floatGrocery 6s ease-in-out infinite;
+}
+
+@keyframes floatGrocery {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+/* --- CURVED BOTTOM SCROLL NOTCH --- */
+.bottom-scroll-notch {
+    position: absolute;
+    bottom: -28px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 140px;
+    height: 30px;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.notch-svg {
+    width: 100%;
+    height: 100%;
+}
+
+.transition-fill {
+    transition: fill 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Scroll button dipped inside the curve */
+.scroll-down-circle {
+    position: absolute;
+    bottom: -16px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 4px solid #ffffff;
+    background-color: #0b9e59;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+    z-index: 6;
+    pointer-events: auto;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.scroll-down-circle:hover {
+    background-color: #09834a;
+    transform: translateX(-50%) scale(1.06);
+    box-shadow: 0 6px 15px rgba(11, 158, 89, 0.2);
+}
+
+/* Dash Down arrow decoration */
+.dashed-arrow-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+}
+
+.dashed-line {
+    width: 2px;
+    height: 10px;
+    border-left: 2px dashed rgba(255, 255, 255, 0.85);
+}
+
+.arrow-tip {
+    font-size: 10px;
+    margin-top: -1px;
+    animation: arrowBounce 1.5s infinite ease-in-out;
+}
+
+@keyframes arrowBounce {
+    0%, 100% { transform: translateY(0); opacity: 0.8; }
+    50% { transform: translateY(2px); opacity: 1; }
+}
+
+/* --- ANIMATIONS FOR SLIDE TRANSITIONS --- */
+.animate-fade-in-up {
+    animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-scale-fade {
+    animation: scaleFade 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scaleFade {
+    from {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* --- RESPONSIVE MOBILE SCROLL DOWN --- */
+@media (max-width: 1024px) {
+    .hero-slider-section {
+        padding: 15px 15px 50px 15px;
+    }
+    
+    .hero-slider-container {
+        min-height: auto;
+        border-radius: 20px;
+    }
+    
+    .bg-veg-decorations {
+        border-radius: 20px;
+    }
+    
+    .slider-arrow {
+        width: 35px;
+        height: 35px;
+        font-size: 11px;
+    }
+    
+    .arrow-left {
+        left: 10px;
+    }
+    
+    .arrow-right {
+        right: 10px;
+    }
+    
+    .slide-content-wrapper {
+        flex-direction: column-reverse;
+        padding: 35px 40px;
+        gap: 20px;
+    }
+    
+    .slide-text-side {
+        width: 100%;
+        text-align: center;
+        align-items: center;
+    }
+    
+    .slide-title {
+        font-size: 22px;
+        margin-bottom: 18px;
+    }
+    
+    .slide-buttons-group {
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+        max-width: 250px;
+    }
+
+    .slide-cta-btn, .slide-cta-btn-outline {
+        padding: 12px 24px;
+        font-size: 14px;
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .slide-image-side {
+        width: 100%;
+    }
+    
+    .slide-main-image {
+        max-height: 180px;
+    }
+    
+    .image-backdrop-glow {
+        width: 200px;
+        height: 200px;
+    }
+    
+    .bottom-scroll-notch {
+        display: none; /* Hide bottom notch on smaller tablets/mobiles to preserve clean margins */
+    }
+}

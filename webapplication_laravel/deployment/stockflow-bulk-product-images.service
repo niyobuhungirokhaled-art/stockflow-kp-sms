@@ -1,0 +1,21 @@
+[Unit]
+Description=StockFlowKP bulk product image queue worker
+After=network.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=@APP_DIR@
+ExecStart=/usr/bin/php -d memory_limit=256M @APP_DIR@/artisan queue:work bulk-product-images --queue=bulk-product-images --sleep=3 --timeout=900 --tries=1 --memory=256 --max-time=3600
+Restart=always
+RestartSec=5
+KillSignal=SIGTERM
+TimeoutStopSec=960
+UMask=0007
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

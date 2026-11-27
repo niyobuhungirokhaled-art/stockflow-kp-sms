@@ -1,0 +1,272 @@
+/* ============================================================
+   Storefront Events Page - Premium Aesthetic
+   ============================================================ */
+
+.sfe-page-wrapper {
+    min-height: 100vh;
+    background-color: #0a0a0c; /* Deep, rich dark background */
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow-x: hidden;
+    color: #ffffff;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* --- Decorative Mesh Background --- */
+.sfe-page-bg-mesh {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.sfe-mesh-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.4;
+    animation: sfeFloat 20s infinite alternate ease-in-out;
+}
+
+.sfe-mesh-blob-1 {
+    top: -10%;
+    left: -10%;
+    width: 60vw;
+    height: 60vw;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.4) 0%, rgba(139, 92, 246, 0.1) 100%);
+    animation-delay: 0s;
+}
+
+.sfe-mesh-blob-2 {
+    bottom: -20%;
+    right: -10%;
+    width: 70vw;
+    height: 70vw;
+    background: radial-gradient(circle, rgba(236, 72, 153, 0.3) 0%, rgba(244, 63, 94, 0.1) 100%);
+    animation-delay: -5s;
+}
+
+.sfe-mesh-blob-3 {
+    top: 40%;
+    left: 40%;
+    width: 40vw;
+    height: 40vw;
+    background: radial-gradient(circle, rgba(16, 185, 129, 0.2) 0%, rgba(20, 184, 166, 0.05) 100%);
+    animation-delay: -10s;
+}
+
+@keyframes sfeFloat {
+    0% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(5%, 5%) scale(1.05); }
+    100% { transform: translate(-5%, -5%) scale(0.95); }
+}
+
+/* --- Cinematic Hero Header --- */
+.sfe-page-hero {
+    position: relative;
+    padding: 30px 24px 40px;
+    margin-bottom: -20px; /* Slight overlap with content */
+    z-index: 20;
+    overflow: hidden;
+    background: linear-gradient(180deg, rgba(15, 15, 20, 0.8) 0%, rgba(10, 10, 12, 0) 100%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.sfe-hero-ambient {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.sfe-hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.5;
+}
+
+.sfe-hero-orb-1 {
+    top: -50px;
+    left: -10%;
+    width: 300px;
+    height: 300px;
+    background: rgba(99, 102, 241, 0.4);
+}
+
+.sfe-hero-orb-2 {
+    bottom: -50px;
+    right: -10%;
+    width: 250px;
+    height: 250px;
+    background: rgba(236, 72, 153, 0.3);
+}
+
+.sfe-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* Back Button */
+.sfe-back-btn {
+    align-self: flex-start;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 100px;
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #e2e8f0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(12px);
+}
+
+.sfe-back-btn i {
+    font-size: 0.85rem;
+}
+
+.sfe-back-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    transform: translateX(-4px);
+}
+
+/* Hero Titles */
+.sfe-hero-titles {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sfe-hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #facc15;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.sfe-hero-ping {
+    width: 8px;
+    height: 8px;
+    background-color: #ef4444;
+    border-radius: 50%;
+    position: relative;
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+    animation: sfeHeroPing 2s infinite;
+}
+
+@keyframes sfeHeroPing {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+.sfe-hero-title {
+    font-size: clamp(2rem, 5vw + 1rem, 3rem);
+    font-weight: 800;
+    line-height: 1.15;
+    margin: 0;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.sfe-hero-subtitle {
+    font-size: clamp(0.95rem, 2vw + 0.5rem, 1.1rem);
+    color: #94a3b8;
+    max-width: 500px;
+    line-height: 1.5;
+    margin: 0;
+    font-weight: 400;
+}
+
+/* --- Main Content Area --- */
+.sfe-page-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 10;
+    padding-bottom: 80px; /* Space for bottom nav */
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.sfe-page-content-inner {
+    width: 100%;
+    animation: sfeFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes sfeFadeUp {
+    0% { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Ensure the inner events section stretches well in a dedicated page context */
+.sfe-page-content .sfe-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: transparent; /* Let the page background show through */
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .sfe-page-content {
+        padding-bottom: 100px; /* Mobile bottom nav space */
+    }
+
+    .sfe-page-hero {
+        padding: 24px 20px 32px;
+    }
+    
+    .sfe-hero-titles {
+        align-items: center; /* Center align titles on mobile for a better look */
+        text-align: center;
+    }
+
+    .sfe-hero-subtitle {
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .sfe-page-hero {
+        padding: 20px 16px 28px;
+    }
+
+    .sfe-back-btn span {
+        display: none; /* Hide text on mobile */
+    }
+    
+    .sfe-back-btn {
+        padding: 8px 12px;
+        border-radius: 50%;
+    }
+}

@@ -1,0 +1,102 @@
+--- a/webapplication_laravel/app/Services/Tenant/Reports/InventoryValueService.php
++++ b/webapplication_laravel/app/Services/Tenant/Reports/InventoryValueService.php
+@@ -32,6 +32,19 @@
+                             ->where('product_stocks.quantity', '>', 0);
+                     });
+             });
++    }
++
++    /** Sum the same unfiltered branch totals shown by the Inventory page. */
++    public static function currentTotal(int $businessId, ?int $branchId = null, ?array $allowedBranchIds = null): float
++    {
++        $branches = \App\Models\Branch::where('business_id', $businessId)->where('status', 'active')
++            ->when($branchId !== null, fn ($query) => $query->whereKey($branchId))
++            ->when($allowedBranchIds !== null, fn ($query) => $query->whereIn('id', $allowedBranchIds))
++            ->pluck('id');
++
++        return round((float) $branches->sum(fn ($id) => self::total(
++            self::branchProducts($businessId, (int) $id), self::activeBatchPrice($businessId, (int) $id)
++        )), 2);
+     }
+ 
+     public static function activeBatchPrice(int $businessId, int $branchId): QueryBuilder
+--- a/webapplication_laravel/app/Services/Tenant/Accounting/AccountingReportService.php
++++ b/webapplication_laravel/app/Services/Tenant/Accounting/AccountingReportService.php
+@@ -8,6 +8,7 @@
+ use App\Models\AccountingJournalLine;
+ use App\Models\AccountingPeriod;
+ use App\Models\Branch;
++use App\Services\Tenant\Reports\InventoryValueService;
+ use Illuminate\Support\Collection;
+ use Illuminate\Support\Facades\DB;
+ use Illuminate\Support\Facades\Schema;
+@@ -425,6 +426,12 @@
+         $totalOperatingExpenses = round((float) $operatingExpenseRows->sum('amount'), 2);
+         $netProfit = round($grossProfit - $totalOperatingExpenses, 2);
+ 
++        // Current statements share the Inventory screen's valuation. Historical statements
++        // retain their ledger cutoff because current batches cannot reconstruct past stock.
++        $inventoryPageValue = \Carbon\Carbon::parse($toDate)->isToday()
++            ? InventoryValueService::currentTotal($businessId, $branchId, $allowedBranchIds) : null;
++        $inventoryLedgerValue = null;
++
+         $assetRows = collect();
+         $liabilityRows = collect();
+         $equityRows = collect();
+@@ -438,6 +445,10 @@
+             if ($account->type === AccountType::Asset) {
+                 // Assets are Debit-normal on the Balance Sheet (contra-assets with credit balance appear negative)
+                 $amount = round($debit - $credit, 2);
++                if ($account->code === '1150' && $inventoryPageValue !== null) {
++                    $inventoryLedgerValue = $amount;
++                    $amount = $inventoryPageValue;
++                }
+                 // A credit on the internal current account is due TO Head Office/other branches.
+                 // Paired allocations net to zero automatically in the whole-business report.
+                 if (BranchFundingService::isClearingAccount($account) && $amount < -0.004) {
+@@ -561,6 +572,9 @@
+             'grossProfit' => $grossProfit,
+             'totalOperatingExpenses' => $totalOperatingExpenses,
+             'netProfit' => $netProfit,
++            'inventoryPageValue' => $inventoryPageValue,
++            'inventoryLedgerValue' => $inventoryLedgerValue,
++            'inventoryValuationDifference' => $inventoryLedgerValue === null ? 0.0 : round($inventoryPageValue - $inventoryLedgerValue, 2),
+             'assetRows' => $assetRows,
+             'liabilityRows' => $liabilityRows,
+             'equityRows' => $equityRows,
+--- a/webapplication_laravel/resources/views/tenant/accounting/statements/inventory_adjustment_note.blade.php
++++ b/webapplication_laravel/resources/views/tenant/accounting/statements/inventory_adjustment_note.blade.php
+@@ -4,3 +4,13 @@
+         {{ __('inventory_reconciliation.statement_note', ['amount' => number_format($inventoryAdjustment, 2).' '.$currency]) }}
+     </p>
+ @endif
++
++@if(($inventoryLedgerValue ?? null) !== null)
++    <p class="small p-3 mb-0" style="font-size: 11px;">
++        {{ __('inventory_reconciliation.current_inventory_note', [
++            'ledger' => number_format($inventoryLedgerValue, 2).' '.$currency,
++            'inventory' => number_format($inventoryPageValue, 2).' '.$currency,
++            'difference' => number_format($inventoryValuationDifference, 2).' '.$currency,
++        ]) }}
++    </p>
++@endif
+--- a/webapplication_laravel/lang/en/inventory_reconciliation.php
++++ b/webapplication_laravel/lang/en/inventory_reconciliation.php
+@@ -1,6 +1,7 @@
+ <?php
+ 
+ return [
++    'current_inventory_note' => 'Inventory uses the current Inventory page value for the selected branches. Ledger: :ledger; Inventory page: :inventory; difference: :difference. No journal has been posted by this report. Historical reports retain ledger balances.',
+     'statement_note' => 'Total assets include an inventory reconciliation adjustment of :amount, presented in this note rather than as a separate account row. Its journal details remain available in the General Ledger.',
+     'title' => 'Reconcile Inventory',
+     'intro' => 'Compare current stock value with the inventory ledger and post the difference for the selected branch.',
+--- a/webapplication_laravel/lang/sw/inventory_reconciliation.php
++++ b/webapplication_laravel/lang/sw/inventory_reconciliation.php
+@@ -1,6 +1,7 @@
+ <?php
+ 
+ return [
++    'current_inventory_note' => 'Inventory imetumia thamani ya sasa ya Inventory page kwa matawi yaliyochaguliwa. Ledger: :ledger; Inventory page: :inventory; tofauti: :difference. Ripoti hii haijaposti journal. Ripoti za tarehe zilizopita zinatumia balance za ledger.',
+     'statement_note' => 'Jumla ya assets inajumuisha marekebisho ya inventory ya :amount, yaliyoonyeshwa kwenye maelezo haya badala ya mstari wa account. Maelezo ya journal yanapatikana kwenye General Ledger.',
+     'title' => 'Sawazisha Inventory',
+     'intro' => 'Linganisha thamani ya stock ya sasa na ledger, kisha posti tofauti kwa tawi ulilochagua.',

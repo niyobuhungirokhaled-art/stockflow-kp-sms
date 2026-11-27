@@ -1,0 +1,25 @@
+<?php
+
+return [
+    'login_title' => 'Barka da dawowa',
+    'login_subtitle' => 'Shigar da bayanan ka don shiga shagon ka.',
+    'email_label' => 'Adireshin Email',
+    'password_label' => 'Kalmar sirri',
+    'remember_me' => 'Ci gaba da zama a shige',
+    'forgot_password' => 'Ka manta kalmar sirri?',
+    'login_button' => 'Shiga Dashboard',
+    'no_account' => 'Sabo ne a StockFlow?',
+    'register_link' => 'Fara kyauta',
+    'social_login_prefix' => 'Ko ci gaba da',
+    'google_login' => 'Google',
+    'apple_login' => 'Apple',
+    'register_title' => 'Bude Asusun Ka',
+    'register_subtitle' => 'Fara gwajin kwanaki 7 kyauta yau.',
+    'business_name_label' => 'Sunan Kasuwanci',
+    'admin_name_label' => 'Cikakken Sunan Ka',
+    'password_confirmation_label' => 'Tabbatar da Kalmar Sirri',
+    'plan_label' => 'Zabi Shirin Ka',
+    'register_button' => 'Fara Gwaji Kyauta',
+    'has_account' => 'Tuni kana da asusu?',
+    'login_link' => 'Shiga',
+];

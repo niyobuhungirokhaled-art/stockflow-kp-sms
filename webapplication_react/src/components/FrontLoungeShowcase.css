@@ -1,0 +1,47 @@
+.lounge-showcase-card {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.lounge-photo-item {
+  cursor: pointer;
+  height: 180px;
+  background-color: #1e293b;
+}
+
+.lounge-photo-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lounge-photo-item:hover img {
+  transform: scale(1.08);
+}
+
+.lounge-photo-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, transparent 60%);
+  opacity: 0.95;
+  transition: opacity 0.2s ease;
+}
+
+.lounge-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  z-index: 10050;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.lounge-modal-content {
+  max-width: 800px;
+  width: 100%;
+  background: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}

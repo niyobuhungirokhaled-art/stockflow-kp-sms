@@ -1,0 +1,380 @@
+/* --- SYSTEM UI SHOP DIRECTORY STYLES (MATCHING HOME PAGE) --- */
+.shop-directory-section {
+    width: 100%;
+    padding: 60px 0 90px 0;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    background-color: #fcfcfd; /* Match home page background */
+    position: relative;
+    animation: fadeIn 0.4s ease;
+}
+
+.shop-directory-container {
+    max-width: 1400px;
+    width: 100%;
+    padding: 0 24px;
+    box-sizing: border-box;
+    font-family: 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Header & Typography */
+.shop-directory-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #f0f0f2;
+}
+
+.shop-directory-title {
+    font-size: 32px;
+    font-weight: 800;
+    color: #0d0b14; /* High-contrast navy-blue */
+    margin: 0 0 10px 0;
+    letter-spacing: -0.8px;
+    font-family: 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.shop-directory-subtitle {
+    font-size: 15px;
+    color: #555864;
+    max-width: 650px;
+    margin: 0 auto;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* Search Filters */
+.shop-directory-filters {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.shop-search-input-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    margin-bottom: 20px;
+}
+
+/* Category Tabs */
+.recommended-tabs-wrapper {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    width: 100%;
+    justify-content: center;
+    padding-bottom: 10px;
+}
+
+.recommended-tabs-wrapper::-webkit-scrollbar {
+    display: none;
+}
+
+.tab-filter-btn {
+    padding: 10px 22px;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #555864;
+    background-color: #ffffff;
+    border: 1px solid #e3e4e9;
+    border-radius: 30px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-family: 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+.tab-filter-btn:hover {
+    color: #0b9e59;
+    background-color: #f1faf4;
+    border-color: #a7e3c4;
+    transform: translateY(-1px);
+}
+
+.tab-filter-btn.is-active {
+    color: #ffffff;
+    background-color: #0b9e59;
+    border-color: #0b9e59;
+    box-shadow: 0 8px 20px rgba(11, 158, 89, 0.25);
+}
+
+.shop-search-input {
+    width: 100%;
+    padding: 14px 25px 14px 55px;
+    border-radius: 30px;
+    border: 1px solid #e3e4e9;
+    font-size: 15px;
+    color: #0d0b14;
+    background-color: #ffffff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-sizing: border-box;
+    font-family: 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.shop-search-input:hover {
+    border-color: #a7e3c4;
+}
+
+.shop-search-input:focus {
+    outline: none;
+    border-color: #0b9e59;
+    box-shadow: 0 8px 20px rgba(11, 158, 89, 0.15);
+}
+
+.shop-search-icon {
+    position: absolute;
+    left: 22px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #8a8e9b;
+    font-size: 16px;
+    transition: color 0.3s;
+}
+
+.shop-search-input:focus + .shop-search-icon {
+    color: #0b9e59;
+}
+
+/* Premium Grid System (now using flex for centering) */
+.shop-directory-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 28px;
+    width: 100%;
+}
+
+/* Exact clone of .product-showcase-card styling */
+.shop-directory-card {
+    width: calc(25% - 21px); /* 4 Columns */
+    min-width: 280px;
+    background-color: #ffffff;
+    border: 2px solid #eaebee;
+    border-radius: 24px;
+    padding: 24px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.015);
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.shop-directory-card:hover {
+    border-color: #0b9e59;
+    box-shadow: 0 20px 40px rgba(11, 158, 89, 0.12);
+    transform: translateY(-4px); /* Same hover transform as product card */
+}
+
+/* Card Internal Layout */
+.shop-card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.shop-card-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 18px; /* Matching product image border radius */
+    background-color: #f8faf9;
+    color: #0b9e59;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.shop-directory-card:hover .shop-card-icon {
+    background-color: #eff7f2;
+    transform: scale(1.08); /* Reusing the home page image zoom effect */
+}
+
+.shop-card-info {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.shop-card-name {
+    font-size: 17px;
+    font-weight: 700;
+    color: #0d0b14;
+    margin: 0;
+    line-height: 1.4;
+    font-family: 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    transition: color 0.2s ease;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    word-break: break-word;
+    overflow-wrap: break-word;
+}
+
+.shop-directory-card:hover .shop-card-name {
+    color: #0b9e59;
+}
+
+.shop-card-category {
+    font-size: 11px;
+    font-weight: 700;
+    color: #ffffff;
+    background-color: #3b82f6; /* Matching the badge-best color from home page */
+    padding: 4px 10px;
+    border-radius: 6px;
+    text-transform: uppercase;
+    display: inline-block;
+    align-self: flex-start;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+}
+
+.shop-card-details {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 24px;
+    flex-grow: 1;
+}
+
+.shop-detail-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 13.5px;
+    color: #555864;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.shop-detail-icon {
+    color: #10b981; /* Matching merchant icon color */
+    width: 14px;
+    margin-top: 3px;
+    font-size: 13px;
+}
+
+/* Card Footer */
+.shop-card-footer {
+    margin-top: auto;
+    padding-top: 18px;
+    border-top: 1px solid #f0f0f2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.shop-product-count {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #10b981;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.shop-visit-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%; /* Matching the heart button shape */
+    background-color: #ffffff;
+    color: #8a8e9b;
+    border: 1px solid #eaebee;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    transition: all 0.3s;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+}
+
+.shop-directory-card:hover .shop-visit-btn {
+    color: #ffffff;
+    background-color: #0b9e59;
+    border-color: #0b9e59;
+    box-shadow: 0 8px 24px rgba(11, 158, 89, 0.25);
+}
+
+/* Loading State */
+.loading-shops {
+    text-align: center;
+    padding: 100px 0;
+    color: #8a8e9b;
+}
+
+.loading-icon {
+    font-size: 40px;
+    color: #0b9e59;
+    margin-bottom: 20px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive Media Queries - Matching RecommendedGrid breakpoints */
+@media (max-width: 1200px) {
+    .shop-directory-card {
+        width: calc(33.333% - 16px);
+    }
+    .shop-directory-grid {
+        gap: 24px;
+    }
+}
+
+@media (max-width: 992px) {
+    .shop-directory-header {
+        align-items: flex-start;
+        text-align: left;
+    }
+    .shop-directory-subtitle {
+        text-align: left;
+        margin: 0;
+    }
+    .shop-directory-card {
+        width: calc(50% - 10px);
+    }
+    .shop-directory-grid {
+        gap: 20px;
+    }
+}
+
+@media (max-width: 576px) {
+    .shop-directory-title {
+        font-size: 26px;
+    }
+    .shop-directory-section {
+        padding: 40px 0 60px 0;
+    }
+    .shop-directory-card {
+        width: 100%;
+        max-width: 400px;
+        padding: 20px;
+        border-radius: 20px;
+    }
+    .shop-directory-grid {
+        gap: 24px;
+    }
+}

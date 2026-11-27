@@ -1,0 +1,166 @@
+--- a/webapplication_laravel/app/Models/Business.php
++++ b/webapplication_laravel/app/Models/Business.php
+@@ -62,6 +62,7 @@
+     }
+ 
+     protected $fillable = [
++        'is_testing_account',
+         'name',
+         'code',
+         'phone',
+@@ -82,6 +83,7 @@
+     ];
+ 
+     protected $casts = [
++        'is_testing_account' => 'boolean',
+         'subscription_ends_at' => 'datetime',
+         'last_activity_at' => 'datetime',
+         'enable_housekeeping' => 'boolean',
+@@ -182,6 +184,30 @@
+     public function hasPermission(string $permissionName): bool
+     {
+         return $this->plan ? $this->plan->hasPermission($permissionName) : false;
++    }
++
++    /** Separate test tenants without changing their subscription or access permissions. */
++    public function scopeSubscriptionGroup(\Illuminate\Database\Eloquent\Builder $query, string $group): \Illuminate\Database\Eloquent\Builder
++    {
++        if ($group === 'testing') {
++            return $query->where('is_testing_account', true);
++        }
++        if ($group === 'all') {
++            return $query;
++        }
++        $query->where('is_testing_account', false);
++        $live = function ($subscription) {
++            $subscription->where(function ($active) {
++                $active->where('status', 'active')->where(function ($end) {
++                    $end->whereNull('end_date')->orWhere('end_date', '>=', now()->toDateString());
++                });
++            })->orWhere(function ($trial) {
++                $trial->where('status', 'trial')->where('trial_ends_at', '>=', now()->toDateString());
++            });
++        };
++        return $group === 'live'
++            ? $query->whereHas('activeSubscription', $live)
++            : $query->whereDoesntHave('activeSubscription', $live);
+     }
+ 
+     public function activeSubscription(): \Illuminate\Database\Eloquent\Relations\HasOne
+--- a/webapplication_laravel/app/Services/StockFlowKP/BusinessService.php
++++ b/webapplication_laravel/app/Services/StockFlowKP/BusinessService.php
+@@ -9,7 +9,7 @@
+ 
+ class BusinessService extends BaseService
+ {
+-    public function getAll($perPage = 10, $search = null, $planId = null)
++    public function getAll($perPage = 10, $search = null, $planId = null, $subscriptionGroup = 'all')
+     {
+         $cutoffDate = now()->subDays(30);
+ 
+@@ -46,7 +46,7 @@
+                 });
+         };
+ 
+-        $query = Business::with(['activeSubscription.plan', 'plan', 'owner'])
++        $query = Business::subscriptionGroup($subscriptionGroup)->with(['activeSubscription.plan', 'plan', 'owner'])
+             ->withCount([
+                 'products' => $inventoryProductScope,
+                 'sales' => $activeSaleScope,
+--- a/webapplication_laravel/app/Http/Controllers/SuperAdmin/SuperAdminController.php
++++ b/webapplication_laravel/app/Http/Controllers/SuperAdmin/SuperAdminController.php
+@@ -71,14 +71,16 @@
+     public function businesses(Request $request)
+     {
+         $data = $request->validate([
++            'subscription_group' => 'nullable|in:all,live,expired,testing',
+             'plan_id' => 'nullable|integer|exists:plans,id',
+         ]);
+         $selectedPlan = !empty($data['plan_id']) ? Plan::findOrFail($data['plan_id']) : null;
++        $subscriptionGroup = $data['subscription_group'] ?? 'live';
+         $search = $request->query('search');
+-        $businesses = $this->businessService->getAll(10, $search, $selectedPlan?->id)
++        $businesses = $this->businessService->getAll(10, $search, $selectedPlan?->id, $subscriptionGroup)
+             ->withQueryString();
+ 
+-        return view('superadmin.businesses.index', compact('businesses', 'search', 'selectedPlan'));
++        return view('superadmin.businesses.index', compact('businesses', 'search', 'selectedPlan', 'subscriptionGroup'));
+     }
+ 
+     public function businessBranches($businessId)
+--- a/webapplication_laravel/resources/views/superadmin/businesses/index.blade.php
++++ b/webapplication_laravel/resources/views/superadmin/businesses/index.blade.php
+@@ -46,9 +46,16 @@
+             </div>
+             @endif
+ 
++            <nav class="d-flex flex-wrap gap-2 mb-3" aria-label="Subscription groups">
++                @foreach(['live' => 'Live subscriptions', 'expired' => 'Expired / inactive', 'testing' => 'Testing accounts', 'all' => 'All businesses'] as $group => $label)
++                    <a href="{{ route('superadmin.businesses', array_merge(request()->except('page'), ['subscription_group' => $group])) }}" class="btn btn-sm {{ $subscriptionGroup === $group ? 'btn-primary' : 'btn-outline-secondary' }}" @if($subscriptionGroup === $group) aria-current="page" @endif>{{ $label }}</a>
++                @endforeach
++            </nav>
++
+             <div class="row align-items-center mb-4">
+                 <div class="col-md-6">
+                     <form action="{{ route('superadmin.businesses') }}" method="GET">
++                        <input type="hidden" name="subscription_group" value="{{ $subscriptionGroup }}">
+                         @if($selectedPlan)
+                         <input type="hidden" name="plan_id" value="{{ $selectedPlan->id }}">
+                         @endif
+@@ -56,7 +63,7 @@
+                             <span class="input-group-text bg-white border-0"><i class="fas fa-search text-muted"></i></span>
+                             <input type="text" name="search" class="form-control border-0 px-2" placeholder="Search by name, code or email..." value="{{ $search }}">
+                             @if($search)
+-                            <a href="{{ route('superadmin.businesses', $selectedPlan ? ['plan_id' => $selectedPlan->id] : []) }}" class="btn btn-outline-secondary border-0 d-flex align-items-center">
++                            <a href="{{ route('superadmin.businesses', array_merge($selectedPlan ? ['plan_id' => $selectedPlan->id] : [], ['subscription_group' => $subscriptionGroup])) }}" class="btn btn-outline-secondary border-0 d-flex align-items-center">
+                                 <i class="fas fa-times"></i>
+                             </a>
+                             @endif
+@@ -100,6 +107,7 @@
+                                     </div>
+                                     <div>
+                                         <h6 class="mb-0 fw-bold">{{ $business->name }}</h6>
++                                        @if($business->is_testing_account)<span class="badge bg-warning text-dark">Testing account</span>@endif
+                                         <div class="small text-muted">{{ $business->email }}</div>
+                                         <div class="small text-muted" title="Business Phone">
+                                             <i class="fas fa-building me-1" style="font-size: 0.7rem; color: #008080;"></i>
+@@ -120,7 +128,7 @@
+                                         {{ $business->activeSubscription->plan->name ?? 'No Plan' }}
+                                     </span>
+                                     @php
+-                                    $color = match($business->activeSubscription->status) {
++                                    $color = match($business->activeSubscription->isExpired() ? 'expired' : $business->activeSubscription->status) {
+                                     'trial' => 'primary',
+                                     'active' => 'success',
+                                     'expired' => 'danger',
+@@ -129,7 +137,7 @@
+                                     };
+                                     @endphp
+                                     <span class="badge bg-{{ $color }} ms-1" style="font-size: 0.7rem;">
+-                                        {{ ucfirst($business->activeSubscription->status) }}
++                                        {{ $business->activeSubscription->isExpired() ? 'Expired' : ucfirst($business->activeSubscription->status) }}
+                                     </span>
+                                 </div>
+                                 <div class="small text-muted">
+--- /dev/null
++++ b/webapplication_laravel/database/migrations/2026_11_21_210000_add_testing_account_to_businesses.php
+@@ -0,0 +1,19 @@
++<?php
++
++use Illuminate\Database\Migrations\Migration;
++use Illuminate\Database\Schema\Blueprint;
++use Illuminate\Support\Facades\Schema;
++
++return new class extends Migration {
++    public function up(): void
++    {
++        Schema::table('businesses', function (Blueprint $table) {
++            $table->boolean('is_testing_account')->default(false)->index();
++        });
++    }
++
++    public function down(): void
++    {
++        Schema::table('businesses', fn (Blueprint $table) => $table->dropColumn('is_testing_account'));
++    }
++};

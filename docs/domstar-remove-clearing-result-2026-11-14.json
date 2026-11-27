@@ -1,0 +1,127 @@
+{
+    "business_id": 64,
+    "branch_id": 76,
+    "original_journal": "JE-0103",
+    "original_status": "reversed",
+    "reversal_journal": "JE-0104",
+    "reversal_id": 173,
+    "clearing_account": "1190",
+    "clearing_balance": 0,
+    "account_preserved_for_history": true,
+    "stock_changed": false,
+    "effect": "Temporary alignment removed; historical inventory-to-ledger difference is restored.",
+    "account_1190_absent_from_default_financial_statements": true,
+    "financial_statement_inventory": 190277138,
+    "all_branches_statement_inventory": 190277138,
+    "inventory_page_value": 226533049,
+    "inventory_ledger_difference": 36255911,
+    "total_assets": 203025426.99,
+    "total_liabilities_and_equity": 203025426.99,
+    "trial_balance_difference": 0,
+    "net_profit": 1465551.99,
+    "reversal_writes_stock": false,
+    "source_changes_since_earlier_alignment_snapshot": {
+        "product_stocks": {
+            "3252": [
+                "is_stock_correct",
+                "stock_checked_at",
+                "stock_checked_by",
+                "updated_at"
+            ],
+            "3255": [
+                "is_stock_correct",
+                "stock_checked_at",
+                "stock_checked_by",
+                "updated_at"
+            ],
+            "3258": [
+                "is_stock_correct",
+                "stock_checked_at",
+                "stock_checked_by",
+                "updated_at"
+            ],
+            "3259": [
+                "is_stock_correct",
+                "stock_checked_at",
+                "stock_checked_by",
+                "updated_at"
+            ],
+            "3261": [
+                "is_stock_correct",
+                "stock_checked_at",
+                "stock_checked_by",
+                "updated_at"
+            ],
+            "3264": [
+                "is_stock_correct",
+                "stock_checked_at",
+                "stock_checked_by",
+                "updated_at"
+            ],
+            "3289": [
+                "is_stock_correct",
+                "stock_checked_at",
+                "stock_checked_by",
+                "updated_at"
+            ],
+            "3322": [
+                "is_stock_correct",
+                "stock_checked_at",
+                "stock_checked_by",
+                "updated_at"
+            ],
+            "3323": [
+                "is_stock_correct",
+                "stock_checked_at",
+                "stock_checked_by",
+                "updated_at"
+            ],
+            "3324": [
+                "is_stock_correct",
+                "stock_checked_at",
+                "stock_checked_by",
+                "updated_at"
+            ],
+            "3325": [
+                "is_stock_correct",
+                "stock_checked_at",
+                "stock_checked_by",
+                "updated_at"
+            ],
+            "3327": [
+                "is_stock_correct",
+                "stock_checked_at",
+                "stock_checked_by",
+                "updated_at"
+            ],
+            "3332": [
+                "is_stock_correct",
+                "stock_checked_at",
+                "stock_checked_by",
+                "updated_at"
+            ],
+            "3333": [
+                "is_stock_correct",
+                "stock_checked_at",
+                "stock_checked_by",
+                "updated_at"
+            ],
+            "3334": [
+                "is_stock_correct",
+                "stock_checked_at",
+                "stock_checked_by",
+                "updated_at"
+            ],
+            "3335": [
+                "is_stock_correct",
+                "stock_checked_at",
+                "stock_checked_by",
+                "updated_at"
+            ],
+            "4127": [
+                "new_row_since_earlier_snapshot"
+            ]
+        }
+    },
+    "journals_before_JE_0103_verified_unchanged": true
+}

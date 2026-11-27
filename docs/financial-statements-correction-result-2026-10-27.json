@@ -1,0 +1,83 @@
+{
+  "business_id": 64,
+  "verified": true,
+  "original_entries_unchanged": true,
+  "original_lines_unchanged": true,
+  "other_businesses_unchanged": true,
+  "pending_corrections": 0,
+  "accounts": {
+    "1110": 71006000,
+    "1121": 12758000,
+    "1131": 650000,
+    "1150": 250000,
+    "2110": 8000,
+    "3100": 84200000,
+    "5110": 708000
+  },
+  "totals": {
+    "totalIncome": 1164000,
+    "totalCogs": 708000,
+    "netProfit": 456000,
+    "totalAssets": 84664000,
+    "totalLiabilities": 8000,
+    "totalEquity": 84656000
+  },
+  "corrections": [
+    {
+      "id": 38,
+      "entry_number": "JE-0018",
+      "reference": "JE-0004",
+      "sync_key": "sync-adjust:22:1",
+      "total_debit": "35000.00",
+      "total_credit": "35000.00"
+    },
+    {
+      "id": 39,
+      "entry_number": "JE-0019",
+      "reference": "JE-0007",
+      "sync_key": "sync-adjust:24:1",
+      "total_debit": "8000.00",
+      "total_credit": "8000.00"
+    },
+    {
+      "id": 40,
+      "entry_number": "JE-0020",
+      "reference": "JE-0009",
+      "sync_key": "sync-adjust:26:1",
+      "total_debit": "107000.00",
+      "total_credit": "107000.00"
+    },
+    {
+      "id": 41,
+      "entry_number": "JE-0021",
+      "reference": "JE-0011",
+      "sync_key": "sync-adjust:28:1",
+      "total_debit": "8000.00",
+      "total_credit": "8000.00"
+    },
+    {
+      "id": 42,
+      "entry_number": "JE-0022",
+      "reference": "JE-0015",
+      "sync_key": "sync-adjust:33:1",
+      "total_debit": "242000.00",
+      "total_credit": "242000.00"
+    },
+    {
+      "id": 43,
+      "entry_number": "JE-0023",
+      "reference": "JE-0017",
+      "sync_key": "sync-adjust:36:1",
+      "total_debit": "8000.00",
+      "total_credit": "8000.00"
+    },
+    {
+      "id": 44,
+      "entry_number": "JE-0024",
+      "reference": "JE-0013",
+      "sync_key": "sync-adjust:37:1",
+      "total_debit": "408000.00",
+      "total_credit": "408000.00"
+    }
+  ]
+}

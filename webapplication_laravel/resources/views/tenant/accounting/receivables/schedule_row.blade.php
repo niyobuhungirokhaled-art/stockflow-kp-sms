@@ -1,0 +1,6 @@
+<div class="row g-2 mb-3 align-items-start" data-payment-stage>
+    <div class="col-md-4"><label for="stage-{{ $stageIndex }}-label" class="form-label">{{ __('receivables.stage_label') }} ({{ __('receivables.optional') }})</label><input id="stage-{{ $stageIndex }}-label" name="payment_schedule[{{ $stageIndex }}][label]" value="{{ $stage['label'] ?? '' }}" maxlength="120" class="form-control"></div>
+    <div class="col-md-3"><label for="stage-{{ $stageIndex }}-amount" class="form-label">{{ __('accounting.debtor_payment_amount') }} *</label><input id="stage-{{ $stageIndex }}-amount" name="payment_schedule[{{ $stageIndex }}][amount]" value="{{ $stage['amount'] ?? '' }}" type="text" inputmode="decimal" data-money-input min="0.01" max="9999999999.99" step="0.01" class="form-control" required></div>
+    <div class="col-md-3"><label for="stage-{{ $stageIndex }}-date" class="form-label">{{ __('accounting.debtor_due') }} *</label><input id="stage-{{ $stageIndex }}-date" name="payment_schedule[{{ $stageIndex }}][due_date]" value="{{ $stage['due_date'] ?? '' }}" type="date" class="form-control" required></div>
+    <div class="col-md-2"><button type="button" class="btn btn-sm btn-outline-danger mt-md-4" data-remove-stage>{{ __('receivables.remove_stage') }}</button></div>
+</div>

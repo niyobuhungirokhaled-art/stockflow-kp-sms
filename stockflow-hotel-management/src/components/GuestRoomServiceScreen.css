@@ -1,0 +1,1076 @@
+/* ==========================================================================
+   WHATSAPP DARK MODE GUEST CHAT & ROOM SERVICE SCREEN (CSS STYLESHEET)
+   ========================================================================== */
+
+:root {
+  --wa-app-bg: #0b141a;
+  --wa-outer-bg: #060a0d;
+  --wa-header-bg: #111b21;
+  --wa-surface-bg: #111b21;
+  --wa-card-bg: #18252d;
+  --wa-bubble-incoming: #1f2c34;
+  --wa-bubble-outgoing: #005c4b;
+  --wa-input-bg: #1f2c34;
+  --wa-primary: #00a884;
+  --wa-primary-dark: #005c4b;
+  --wa-text-primary: #e9edef;
+  --wa-text-secondary: #8696a0;
+  --wa-text-accent: #00a884;
+  --wa-danger: #ea4335;
+  --wa-warning: #fbbf24;
+  --wa-info: #38bdf8;
+  --wa-border: rgba(255, 255, 255, 0.08);
+  --wa-font: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* Base Viewport Wrapper */
+.wa-viewport-wrapper {
+  width: 100%;
+  height: var(--wa-app-height, 100dvh);
+  max-height: var(--wa-app-height, 100dvh);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  margin: 0;
+  padding: 0;
+  font-family: var(--wa-font);
+  background-color: var(--wa-outer-bg);
+  box-sizing: border-box;
+}
+
+.wa-app-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  background-color: var(--wa-app-bg);
+  position: relative;
+  box-sizing: border-box;
+}
+
+@media (min-width: 768px) {
+  .wa-viewport-wrapper {
+    padding: 12px;
+    align-items: center;
+    justify-content: center;
+  }
+  .wa-app-container {
+    max-width: 440px;
+    height: calc(100% - 24px);
+    border-radius: 28px;
+    border: 1px solid var(--wa-border);
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.85);
+  }
+}
+
+/* WhatsApp Header */
+.wa-header {
+  height: 62px;
+  min-height: 62px;
+  padding: 0 12px;
+  background-color: var(--wa-header-bg);
+  border-bottom: 1px solid var(--wa-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  z-index: 30;
+  box-sizing: border-box;
+  gap: 8px;
+}
+
+.wa-header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.wa-back-btn {
+  background: none;
+  border: none;
+  color: var(--wa-text-primary);
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.wa-avatar-img {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.wa-room-number-avatar {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #00a884 0%, #005c4b 100%);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 2px 8px rgba(0, 168, 132, 0.35);
+  flex-shrink: 0;
+}
+
+.wa-room-number-bubble-avatar {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #00a884 0%, #005c4b 100%);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 800;
+  margin-bottom: 2px;
+  flex-shrink: 0;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+.wa-header-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.wa-header-title-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.wa-header-title {
+  font-size: 15.5px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--wa-text-primary);
+  letter-spacing: -0.2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wa-header-subtitle {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--wa-primary);
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 600;
+}
+
+.wa-online-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--wa-primary);
+}
+
+.wa-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.wa-header-icon-btn {
+  background: none;
+  border: none;
+  color: var(--wa-text-primary);
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Response Time Banner */
+.wa-response-banner {
+  align-self: center;
+  width: 92%;
+  margin: 10px 0 4px 0;
+  background-color: #162228;
+  border-radius: 14px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  box-sizing: border-box;
+}
+
+.wa-response-icon {
+  color: var(--wa-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wa-response-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.wa-response-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--wa-text-primary);
+}
+
+.wa-response-sub {
+  font-size: 11px;
+  color: var(--wa-text-secondary);
+}
+
+/* Unoccupied / Available Room Booking Card */
+.wa-no-checkin-card {
+  width: 94%;
+  align-self: center;
+  background: linear-gradient(145deg, #182730 0%, #111e24 100%);
+  border: 1px solid rgba(0, 168, 132, 0.35);
+  border-radius: 20px;
+  padding: 18px 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  margin: 10px 0 14px 0;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.wa-no-checkin-badge {
+  display: inline-block;
+  background-color: rgba(0, 168, 132, 0.18);
+  color: var(--wa-primary);
+  border: 1px solid rgba(0, 168, 132, 0.4);
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 11.5px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.wa-no-checkin-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--wa-text-primary);
+  margin: 4px 0 6px 0;
+}
+
+.wa-no-checkin-desc {
+  font-size: 12.5px;
+  color: var(--wa-text-secondary);
+  line-height: 1.45;
+  margin: 0 0 14px 0;
+}
+
+.wa-no-checkin-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.wa-no-checkin-btn {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 14px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: none;
+  transition: transform 0.15s ease;
+}
+
+.wa-no-checkin-btn.primary {
+  background: linear-gradient(135deg, #00a884 0%, #005c4b 100%);
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(0, 168, 132, 0.3);
+}
+
+.wa-no-checkin-btn.secondary {
+  background-color: #1f2c34;
+  color: var(--wa-text-primary);
+  border: 1px solid var(--wa-border);
+}
+
+/* Date Divider */
+.wa-date-divider {
+  align-self: center;
+  font-size: 11.5px;
+  color: var(--wa-text-secondary);
+  margin: 10px 0 6px 0;
+  font-weight: 500;
+}
+
+/* Chat Body Layout */
+.wa-main-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.wa-chat-feed {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  padding: 8px 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background-color: var(--wa-app-bg);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 28px 28px;
+  scroll-behavior: smooth;
+  position: relative;
+  box-sizing: border-box;
+}
+
+/* Chat Bubbles */
+.wa-bubble-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  margin-bottom: 2px;
+  width: 100%;
+}
+
+.wa-bubble-row.staff {
+  justify-content: flex-start;
+}
+
+.wa-bubble-row.guest {
+  justify-content: flex-end;
+}
+
+.wa-bubble-avatar {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 2px;
+}
+
+.wa-bubble {
+  padding: 10px 14px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--wa-text-primary);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  position: relative;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  max-width: 82%;
+  box-sizing: border-box;
+}
+
+.wa-bubble.guest {
+  background-color: var(--wa-bubble-outgoing);
+  border-radius: 16px 16px 2px 16px;
+}
+
+.wa-bubble.staff {
+  background-color: var(--wa-bubble-incoming);
+  border-radius: 16px 16px 16px 2px;
+}
+
+.wa-bubble-timestamp {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.55);
+  text-align: right;
+  margin-top: 4px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3px;
+}
+
+.wa-bubble-timestamp.guest {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Horizontal Food Cards Carousel inside Chat Feed */
+.wa-food-cards-container {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 4px 2px 8px 2px;
+  margin: 4px 0;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.wa-food-cards-container::-webkit-scrollbar {
+  display: none;
+}
+
+.wa-chat-food-card {
+  width: 145px;
+  min-width: 145px;
+  background: linear-gradient(145deg, #182730 0%, #111e24 100%);
+  border-radius: 16px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+  border: 1px solid var(--wa-border);
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.wa-chat-food-img {
+  width: 100%;
+  height: 98px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.wa-chat-food-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--wa-text-primary);
+  line-height: 1.3;
+  margin-top: 2px;
+}
+
+.wa-chat-food-price {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--wa-primary);
+}
+
+.wa-chat-food-add-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #00a884 0%, #005c4b 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  padding: 7px 0;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 4px;
+  box-shadow: 0 2px 8px rgba(0, 168, 132, 0.35);
+  transition: all 0.2s ease;
+}
+
+.wa-chat-food-add-btn:active {
+  transform: scale(0.95);
+}
+
+.wa-chat-food-add-btn.added {
+  background: #059669;
+}
+
+/* SMART LUXURY FOOD MENU BOTTOM SHEET */
+.wa-food-sheet-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.75);
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  backdrop-filter: blur(6px);
+}
+
+.wa-food-sheet {
+  background: linear-gradient(180deg, #142128 0%, #0c161b 100%);
+  border-top: 1px solid var(--wa-border);
+  border-radius: 24px 24px 0 0;
+  padding: 12px 16px 20px 16px;
+  max-height: 85dvh;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.75);
+  animation: waSlideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+}
+
+.wa-sheet-drag-handle {
+  width: 42px;
+  height: 4.5px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.25);
+  margin: 0 auto 6px auto;
+  cursor: pointer;
+}
+
+.wa-food-sheet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--wa-border);
+}
+
+.wa-food-sheet-header h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--wa-text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wa-food-tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.wa-food-tab {
+  padding: 7px 14px;
+  border-radius: 20px;
+  background-color: #1a2932;
+  color: var(--wa-text-secondary);
+  border: 1px solid var(--wa-border);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.wa-food-tab.active {
+  background: linear-gradient(135deg, #00a884 0%, #005c4b 100%);
+  color: #ffffff;
+  border-color: var(--wa-primary);
+  box-shadow: 0 3px 10px rgba(0, 168, 132, 0.35);
+}
+
+.wa-food-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+  max-height: 52dvh;
+  padding-right: 2px;
+}
+
+/* Smart Food Item Card */
+.wa-smart-food-card {
+  background: linear-gradient(145deg, #182730 0%, #111e24 100%);
+  border: 1px solid var(--wa-border);
+  border-radius: 16px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  box-sizing: border-box;
+}
+
+.wa-smart-food-img {
+  width: 72px;
+  height: 72px;
+  min-width: 72px;
+  border-radius: 14px;
+  object-fit: cover;
+  background-color: #1f2c34;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.wa-smart-food-icon-placeholder {
+  width: 72px;
+  height: 72px;
+  min-width: 72px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #1f2c34 0%, #162228 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.wa-smart-food-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.wa-smart-food-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--wa-text-primary);
+  line-height: 1.3;
+}
+
+.wa-smart-food-desc {
+  font-size: 11.5px;
+  color: var(--wa-text-secondary);
+  margin-top: 3px;
+  line-height: 1.35;
+}
+
+.wa-smart-food-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  margin-top: 6px;
+}
+
+.wa-smart-food-price {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--wa-primary);
+}
+
+.wa-smart-food-prep {
+  color: var(--wa-text-secondary);
+  font-size: 10.5px;
+}
+
+.wa-smart-food-add-btn {
+  background: linear-gradient(135deg, #00a884 0%, #005c4b 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 18px;
+  padding: 8px 16px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+  white-space: nowrap;
+  box-shadow: 0 3px 10px rgba(0, 168, 132, 0.35);
+  transition: all 0.2s ease;
+}
+
+.wa-smart-food-add-btn.added {
+  background: #059669;
+  box-shadow: 0 3px 10px rgba(5, 150, 105, 0.35);
+}
+
+/* Order Progress Tracking Card */
+.wa-order-card {
+  width: 96%;
+  align-self: center;
+  background-color: #162228;
+  border-radius: 18px;
+  padding: 14px 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  border: 1px solid var(--wa-border);
+  margin: 6px 0;
+  box-sizing: border-box;
+}
+
+.wa-order-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.wa-order-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--wa-text-primary);
+}
+
+.wa-order-badge {
+  background-color: rgba(0, 168, 132, 0.2);
+  color: var(--wa-primary);
+  padding: 4px 10px;
+  border-radius: 14px;
+  font-size: 11px;
+  font-weight: 700;
+  border: 1px solid rgba(0, 168, 132, 0.4);
+}
+
+.wa-order-steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 14px;
+  position: relative;
+  padding-left: 4px;
+}
+
+.wa-order-step-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12.5px;
+  color: var(--wa-text-secondary);
+  position: relative;
+}
+
+.wa-order-step-item.active {
+  color: var(--wa-text-primary);
+  font-weight: 600;
+}
+
+.wa-order-step-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid var(--wa-text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.wa-order-step-item.active .wa-order-step-icon {
+  background-color: var(--wa-primary);
+  border-color: var(--wa-primary);
+  color: #ffffff;
+}
+
+.wa-order-step-time {
+  margin-left: auto;
+  font-size: 10.5px;
+  color: var(--wa-text-secondary);
+}
+
+.wa-order-details-btn {
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.05);
+  color: var(--wa-text-primary);
+  border: 1px solid var(--wa-border);
+  border-radius: 20px;
+  padding: 9px 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+/* Quick Service Carousel Chips */
+.wa-footer-wrapper {
+  flex: 0 0 auto;
+  position: relative;
+  margin-top: auto;
+  width: 100%;
+  z-index: 30;
+  background-color: var(--wa-header-bg);
+  border-top: 1px solid var(--wa-border);
+  box-sizing: border-box;
+}
+
+.wa-chips-carousel {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 8px 12px 6px 12px;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+  box-sizing: border-box;
+}
+
+.wa-chips-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.wa-chip-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background-color: #1f2c34;
+  color: var(--wa-text-primary);
+  border: 1px solid var(--wa-border);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  scroll-snap-align: start;
+  flex-shrink: 0;
+  height: 36px;
+  box-sizing: border-box;
+}
+
+.wa-chip-btn.selected {
+  background-color: var(--wa-primary-dark);
+  color: #ffffff;
+  border-color: var(--wa-primary);
+}
+
+.wa-chip-btn.food-menu-trigger {
+  background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+  color: #ffffff;
+  border: 1px solid rgba(245, 158, 11, 0.4);
+}
+
+.wa-selected-bar {
+  background-color: #162228;
+  padding: 6px 12px;
+  border-top: 1px solid var(--wa-border);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.wa-selected-badge {
+  background-color: var(--wa-primary-dark);
+  color: #ffffff;
+  padding: 3px 9px;
+  border-radius: 14px;
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* WhatsApp Composer Bottom Row */
+.wa-composer-wrapper {
+  padding: 8px 10px max(8px, env(safe-area-inset-bottom)) 10px;
+  background-color: var(--wa-app-bg);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+}
+
+.wa-attach-btn {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  min-height: 42px;
+  border-radius: 50%;
+  background-color: #1f2c34;
+  border: none;
+  color: var(--wa-text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.wa-input-pill {
+  flex: 1;
+  min-width: 0;
+  background-color: #1f2c34;
+  border-radius: 24px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  box-sizing: border-box;
+}
+
+.wa-input-field {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--wa-text-primary);
+  font-size: 15px !important;
+  line-height: 1.4;
+}
+
+.wa-input-field::placeholder {
+  color: var(--wa-text-secondary);
+}
+
+.wa-emoji-btn {
+  background: none;
+  border: none;
+  color: var(--wa-text-secondary);
+  cursor: pointer;
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.wa-action-btn {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 50%;
+  background-color: var(--wa-primary);
+  border: none;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 2px 10px rgba(0, 168, 132, 0.4);
+  transition: transform 0.15s ease;
+}
+
+.wa-action-btn:active {
+  transform: scale(0.92);
+}
+
+/* Voice Call Overlay */
+.wa-call-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #0c151a;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 40px 20px;
+  color: #ffffff;
+  box-sizing: border-box;
+}
+
+.wa-call-top {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.wa-call-badge {
+  font-size: 12px;
+  color: var(--wa-primary);
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.wa-call-hotel-name {
+  font-size: 22px;
+  font-weight: 800;
+  margin: 0;
+}
+
+.wa-call-subtitle {
+  font-size: 14px;
+  color: var(--wa-text-secondary);
+  margin-top: 4px;
+}
+
+.wa-call-status-text {
+  font-size: 15px;
+  color: var(--wa-primary);
+  font-weight: 600;
+  margin-top: 20px;
+  text-transform: capitalize;
+}
+
+.wa-call-timer {
+  font-size: 20px;
+  font-weight: 700;
+  margin-top: 10px;
+  letter-spacing: 0.5px;
+  color: var(--wa-text-accent);
+}
+
+.wa-call-avatar-circle {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background-color: #112228;
+  border: 2px solid var(--wa-primary-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 40px rgba(0, 168, 132, 0.25);
+  position: relative;
+}
+
+.wa-call-controls {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  margin-bottom: 10px;
+}
+
+.wa-call-ctrl-btn {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background-color: var(--wa-input-bg);
+  border: none;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.wa-call-hangup-btn {
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  background-color: var(--wa-danger);
+  border: none;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(234, 67, 53, 0.45);
+}
